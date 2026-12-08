@@ -2,49 +2,372 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RutaLink</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RutaLink | Conectamos personas y destinos</title>
+<meta name="description" content="Movilidad rural organizada: consulta rutas, reserva asientos y conecta con transportistas.">
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #193B59;
-  color: white;
-  text-align: center;
-}
-main {
-  padding: 100px 20px;
-}
-h1 {
-  font-size: 65px;
-  color: #FBC453;
-}
-h2 {
-  font-size: 35px;
-}
-button {
-  background: #087C68;
-  color: white;
-  padding: 18px 30px;
-  border: none;
-  border-radius: 10px;
-  font-size: 18px;
-  cursor: pointer;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#193b59;background:#fff}
+header{position:sticky;top:0;background:#fff;z-index:10;box-shadow:0 2px 15px #193b5910}
+nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;gap:20px}
+.logo{font-size:29px;font-weight:850;letter-spacing:-1.5px;color:#193b59;text-decoration:none}
+.logo span{color:#087c68}
+nav div{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:inherit;text-decoration:none;font-weight:600;font-size:14px}
+.btn,button{display:inline-block;border:0;border-radius:10px;background:#087c68;color:white;padding:13px 22px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.secondary{background:#193b59}
+.hero{min-height:620px;display:flex;align-items:center;background:linear-gradient(90deg,#102e40f5 0%,#102e40c9 43%,#102e4020 100%),url('https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1800&q=85') center/cover;color:white}
+.wrap{max-width:1160px;margin:auto;padding:75px 24px}
+.hero .wrap{width:100%}
+.hero article{max-width:650px}
+h1{font-size:clamp(42px,6vw,76px);line-height:1.04;letter-spacing:-2px;margin:20px 0}
+h2{font-size:clamp(28px,4vw,43px);line-height:1.15;letter-spacing:-1px;margin:10px 0 20px}
+h3{font-size:22px;margin:10px 0}
+p{margin:0 0 18px}
+.eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;text-transform:uppercase;color:#087c68}
+.hero .eyebrow{color:#fbc453}
+.hero p{font-size:20px;max-width:560px}
+.hero .btn{margin:8px 8px 0 0}
+.hero .secondary{background:white;color:#193b59}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.two{grid-template-columns:repeat(2,1fr);align-items:center}
+.card{padding:28px;border:1px solid #dce7e5;border-radius:18px;background:white;box-shadow:0 8px 30px #193b5908}
+.soft{background:#f2f7f6}
+.photo{width:100%;height:340px;object-fit:cover;border-radius:20px;background:#dce7e5}
+.center{text-align:center}
+.tag{display:inline-block;background:#e1f2ed;color:#087c68;padding:5px 12px;border-radius:30px;font-size:13px;font-weight:700}
+.icon{font-size:32px}
+.price{font-size:44px;font-weight:800;color:#087c68}
+.muted{color:#627486;font-size:14px}
+ul{padding-left:22px}
+li{margin:8px 0}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:250px;margin:20px auto}
+.seat{padding:12px;background:#e1f2ed;color:#087c68}
+.seat:disabled{background:#d5dce0;color:#657481;cursor:not-allowed}
+.seat.active{background:#087c68;color:white}
+.route{border-left:3px solid #087c68;margin:20px;padding-left:25px}
+.route p{position:relative}
+.route p:before{content:'';position:absolute;left:-34px;top:7px;width:15px;height:15px;border-radius:50%;background:#fbc453;border:2px solid #087c68}
+details{padding:18px 0;border-bottom:1px solid #dce7e5}
+summary{cursor:pointer;font-weight:700}
+footer{background:#193b59;color:white}
+footer a{color:white}
+.notice{background:#fff5d9;padding:12px 16px;border-radius:10px;color:#654c15;font-size:14px}
+.cta{background:#087c68;color:white}
+.cta .btn{background:#fbc453;color:#193b59}
+section{scroll-margin-top:100px}
+.status{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e3e9e8}
+.status span{font-size:13px;color:#087c68}
+#menu{display:none}
+@media(max-width:800px){
+.grid,.two{grid-template-columns:1fr}
+.wrap{padding:48px 20px}
+.hero{min-height:550px}
+nav{flex-wrap:wrap}
+#menu{display:block;padding:8px 14px}
+nav div{display:none;width:100%}
+nav div.open{display:flex;flex-direction:column}
+.photo{height:260px}
 }
 </style>
 </head>
 <body>
+
+<header>
+<nav>
+<a class="logo" href="#inicio">◉ Ruta<span>Link</span></a>
+<button id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
+<div id="links">
+<a href="#pasajeros">Pasajeros</a>
+<a href="#transportistas">Transportistas</a>
+<a href="#rutas">Rutas</a>
+<a href="#planes">Planes</a>
+<a href="#preguntas">Preguntas frecuentes</a>
+</div>
+<a class="btn" href="#app">Conoce la app</a>
+</nav>
+</header>
+
 <main>
-  <h1>RutaLink</h1>
-  <h2>Tu ruta. Tu asiento. Tu tranquilidad.</h2>
-  <p>Conectamos pasajeros, transportistas y comunidades.</p>
-  <button onclick="alert('Bienvenido a RutaLink')">
-    Soy pasajero
-  </button>
-  <button onclick="alert('Bienvenido transportista')">
-    Soy transportista
-  </button>
+
+<section class="hero" id="inicio">
+<div class="wrap">
+<article>
+<span class="eyebrow">Movilidad que conecta comunidades</span>
+<h1>Tu ruta. Tu asiento. Tu tranquilidad.</h1>
+<p>Consulta horarios, elige tu asiento y reserva tu próximo viaje. Una nueva forma de conectar pasajeros y transportistas en localidades alejadas.</p>
+<a class="btn" href="#pasajeros">Soy pasajero</a>
+<a class="btn secondary" href="#transportistas">Soy transportista</a>
+<p style="font-size:14px;margin-top:24px">Proyecto en desarrollo · Conoce cómo funcionará</p>
+</article>
+</div>
+</section>
+
+<section class="soft">
+<div class="wrap center">
+<span class="eyebrow">Todos ganamos</span>
+<h2>Menos incertidumbre. Más oportunidades.</h2>
+<div class="grid">
+<article class="card">
+<div class="icon">🕒</div>
+<h3>Organiza tu tiempo</h3>
+<p>Conoce las salidas y evita esperas innecesarias.</p>
+</article>
+<article class="card">
+<div class="icon">💺</div>
+<h3>Asegura tu asiento</h3>
+<p>Selecciona tu plaza y paga antes de viajar.</p>
+</article>
+<article class="card">
+<div class="icon">🤝</div>
+<h3>Impulsa tu negocio</h3>
+<p>Gestiona reservas y mejora la ocupación de tu vehículo.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="pasajeros">
+<div class="wrap grid two">
+<div>
+<span class="eyebrow">Para pasajeros</span>
+<h2>Tu próximo viaje empieza en tu celular.</h2>
+<p>Con una suscripción mensual activa podrás organizar tus viajes con anticipación.</p>
+<ul>
+<li>Consulta rutas, horarios y tarifas.</li>
+<li>Selecciona asiento y paradas autorizadas.</li>
+<li>Paga tu pasaje y recibe un ticket virtual QR.</li>
+<li>Recibe recordatorios y consulta tu historial.</li>
+</ul>
+<a class="btn" href="#demo">Prueba la selección de asiento</a>
+</div>
+<img class="photo" loading="lazy" src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=1000&q=80" alt="Persona utilizando un teléfono móvil">
+</div>
+</section>
+
+<section id="demo" class="soft">
+<div class="wrap grid two">
+<div>
+<span class="eyebrow">Demostración interactiva</span>
+<h2>Elige dónde quieres viajar.</h2>
+<p>La aplicación mostrará los asientos disponibles sin superar la capacidad autorizada del vehículo.</p>
+<p class="notice">Simulación de 15 plazas. No realiza reservas ni pagos reales.</p>
+</div>
+<div class="card center">
+<span class="tag">Cusco → Urubamba · Ejemplo</span>
+<h3>Selecciona tu asiento</h3>
+<p class="muted">Conductor ↑</p>
+<div class="seats" id="seats"></div>
+<p class="muted">Verde claro: disponible · Gris: ocupado</p>
+<p id="selection" aria-live="polite">Selecciona una plaza disponible.</p>
+<button id="ticket" disabled>Ver ticket de ejemplo</button>
+<div id="ticketView" hidden class="notice" style="margin-top:15px"></div>
+</div>
+</div>
+</section>
+
+<section id="transportistas">
+<div class="wrap grid two">
+<img class="photo" loading="lazy" src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1000&q=80" alt="Vehículo de transporte de pasajeros">
+<div>
+<span class="eyebrow">Para transportistas</span>
+<h2>Conduce tu negocio, no solo tu vehículo.</h2>
+<ul>
+<li>Registra vehículos, capacidad, tarifas y horarios.</li>
+<li>Define rutas y paradas autorizadas.</li>
+<li>Recibe reservas y pagos anticipados.</li>
+<li>Consulta la lista de pasajeros y valida tickets QR.</li>
+<li>Identifica pasajeros próximos mediante GPS autorizado.</li>
+<li>Contacta por WhatsApp a pasajeros pendientes.</li>
+<li>Consulta ingresos e historial de viajes.</li>
+</ul>
+<a class="btn" href="#planes">Conoce el plan transportista</a>
+</div>
+</div>
+</section>
+
+<section class="soft">
+<div class="wrap grid two">
+<div>
+<span class="eyebrow">Control de embarque</span>
+<h2>Una salida mejor organizada.</h2>
+<p>La proximidad GPS ayuda a localizar pasajeros, pero el embarque se confirma mediante QR o verificación manual. La ubicación se comparte con autorización y durante el viaje.</p>
+</div>
+<div class="card">
+<span class="tag">Panel ilustrativo</span>
+<h3>Salida 08:00 · 15 plazas</h3>
+<div class="status">Pasajero 01 · Asiento 1 <span>✓ A bordo</span></div>
+<div class="status">Pasajero 02 · Asiento 2 <span>Cerca del vehículo</span></div>
+<div class="status">Pasajero 03 · Asiento 3 <span>Pendiente · WhatsApp</span></div>
+<div class="status">Pasajero 04 · Asiento 4 <span>GPS no disponible</span></div>
+<p class="muted">Datos ficticios. Sin rastreo ni mensajería real.</p>
+</div>
+</div>
+</section>
+
+<section id="rutas">
+<div class="wrap grid two">
+<div>
+<span class="eyebrow">Rutas y cobertura</span>
+<h2>Conectamos localidades.</h2>
+<p>El transportista establece el recorrido y sus paradas. El pasajero elige únicamente puntos autorizados. La disponibilidad se controla por tramo.</p>
+<p class="notice">Ruta ilustrativa; cobertura comercial aún no confirmada.</p>
+</div>
+<div class="card">
+<h3>Cusco → Urubamba</h3>
+<div class="route">
+<p><b>Cusco</b> · Salida</p>
+<p>Poroy</p>
+<p>Cachimayo</p>
+<p>Chinchero</p>
+<p><b>Urubamba</b> · Destino</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="soft" id="planes">
+<div class="wrap">
+<div class="center">
+<span class="eyebrow">Suscripciones</span>
+<h2>Un plan para cada viajero y transportista.</h2>
+<p>Precios referenciales sujetos a validación. El pasaje se paga por separado.</p>
+</div>
+<div class="grid two">
+<article class="card">
+<h3>Plan pasajero</h3>
+<div class="price">S/ 4.90 <small class="muted">/ mes</small></div>
+<ul>
+<li>Consulta de horarios en la app</li>
+<li>Reservas y selección de asiento</li>
+<li>Tickets digitales y recordatorios</li>
+</ul>
+<a class="btn" href="#app">Conocer la app</a>
+</article>
+<article class="card">
+<h3>Plan transportista</h3>
+<div class="price">S/ 29.90 <small class="muted">/ vehículo al mes</small></div>
+<ul>
+<li>Gestión de rutas y reservas</li>
+<li>Control de embarque y GPS</li>
+<li>Reportes de ingresos</li>
+</ul>
+<a class="btn secondary" href="#app">Conocer la app</a>
+</article>
+</div>
+<p class="muted center" style="margin-top:20px">Medios de pago previstos: Yape, Plin y tarjetas, sujetos a integración.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap grid two">
+<img class="photo" loading="lazy" src="https://images.unsplash.com/photo-1531968455001-5c5272a41129?auto=format&fit=crop&w=1000&q=80" alt="Paisaje de los Andes">
+<div>
+<span class="eyebrow">Nuestro propósito</span>
+<h2>No solo conectamos rutas. Conectamos oportunidades.</h2>
+<p>Queremos facilitar la movilidad de comunidades alejadas, acercar servicios y fortalecer la economía local mediante tecnología accesible.</p>
+<h3>Nuestra visión</h3>
+<p>Ser una plataforma referente de movilidad rural e interprovincial en Latinoamérica.</p>
+</div>
+</div>
+</section>
+
+<section id="preguntas" class="soft">
+<div class="wrap">
+<h2>Preguntas frecuentes</h2>
+<details>
+<summary>¿Necesito una suscripción?</summary>
+<p>Sí, el acceso operativo de pasajeros y transportistas requerirá una suscripción activa.</p>
+</details>
+<details>
+<summary>¿El pasaje está incluido en la suscripción?</summary>
+<p>No. Cada viaje tendrá su tarifa independiente.</p>
+</details>
+<details>
+<summary>¿Qué pasa si no tengo internet?</summary>
+<p>Se prevé acceso al ticket previamente descargado y validación alternativa de embarque.</p>
+</details>
+<details>
+<summary>¿Puedo subir en cualquier lugar?</summary>
+<p>No. Solo en las paradas autorizadas para el recorrido.</p>
+</details>
+<details>
+<summary>¿Cómo funcionan las devoluciones?</summary>
+<p>Las políticas se publicarán antes del lanzamiento comercial.</p>
+</details>
+</div>
+</section>
+
+<section id="app" class="cta">
+<div class="wrap center">
+<h2>El futuro de tu viaje está más cerca.</h2>
+<p>RutaLink está en desarrollo. La instalación, suscripciones y reservas reales estarán disponibles después del lanzamiento.</p>
+<a class="btn" href="#demo">Explorar la demostración</a>
+</div>
+</section>
+
 </main>
+
+<footer>
+<div class="wrap">
+<h2>RutaLink</h2>
+<p>Conectamos personas, rutas y oportunidades.</p>
+<p>Perú · Proyecto en desarrollo</p>
+<p>Contacto, términos de servicio y política de privacidad: pendientes de publicación antes del lanzamiento.</p>
+<small>© 2026 RutaLink</small>
+</div>
+</footer>
+
+<script>
+const menu=document.querySelector('#menu');
+const links=document.querySelector('#links');
+
+menu.onclick=()=>{
+let open=links.classList.toggle('open');
+menu.setAttribute('aria-expanded',open);
+};
+
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>{
+links.classList.remove('open');
+menu.setAttribute('aria-expanded','false');
+});
+
+let selected=0;
+const occupied=[2,6,9,12];
+const seats=document.querySelector('#seats');
+const ticket=document.querySelector('#ticket');
+
+for(let i=1;i<=15;i++){
+let b=document.createElement('button');
+b.className='seat';
+b.textContent=i;
+b.disabled=occupied.includes(i);
+b.setAttribute('aria-label','Asiento '+i+(b.disabled?' ocupado':' disponible'));
+b.setAttribute('aria-pressed','false');
+
+b.onclick=()=>{
+selected=i;
+seats.querySelectorAll('button').forEach(x=>{
+x.classList.remove('active');
+x.setAttribute('aria-pressed','false');
+});
+b.classList.add('active');
+b.setAttribute('aria-pressed','true');
+document.querySelector('#selection').textContent='Asiento '+i+' · Tarifa ilustrativa S/ 25.00';
+ticket.disabled=false;
+document.querySelector('#ticketView').hidden=true;
+};
+seats.append(b);
+}
+
+ticket.onclick=()=>{
+let v=document.querySelector('#ticketView');
+v.hidden=false;
+v.textContent='TICKET DE DEMOSTRACIÓN · Cusco – Urubamba · Asiento '+selected+' · S/ 25.00 · No válido para viajar.';
+};
+</script>
+
 </body>
 </html>
